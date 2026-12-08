@@ -32,6 +32,7 @@
   const SECTION_NAMES = {
     "hoang-van-thu": "Anh hùng Hoàng Văn Thụ",
     "lanh-dao": "Lãnh đạo qua các thời kỳ",
+    "thay-co": "Thầy cô giáo qua các thời kỳ",
     "the-he": "Các thế hệ học sinh",
     "thanh-tich": "Thành tích nổi bật"
   };
@@ -121,6 +122,7 @@
           <div class="tiles">
             <a class="tile" href="#/hoang-van-thu"><div class="ico">⭐</div><h3>Anh hùng Hoàng Văn Thụ</h3><p>Tiểu sử người mà trường vinh dự mang tên.</p></a>
             <a class="tile" href="#/lanh-dao"><div class="ico">🏛️</div><h3>Lãnh đạo qua các thời kỳ</h3><p>Ảnh, tiểu sử, nhiệm kỳ của Ban giám hiệu.</p></a>
+            <a class="tile" href="#/thay-co"><div class="ico">📚</div><h3>Thầy cô giáo qua các thời kỳ</h3><p>Các thế hệ thầy cô theo từng giai đoạn, từng tổ bộ môn.</p></a>
             <a class="tile" href="#/the-he"><div class="ico">🎓</div><h3>Các thế hệ học sinh</h3><p>Ảnh tập thể và gương mặt tiêu biểu từng khóa.</p></a>
             <a class="tile" href="#/thanh-tich"><div class="ico">🏆</div><h3>Thành tích nổi bật</h3><p>Danh hiệu, giải HSG, cuộc thi, dự án KHKT.</p></a>
           </div>
@@ -242,6 +244,45 @@
     render();
   }
 
+  /* ================= THẦY CÔ GIÁO ================= */
+  function showTeacher(t) {
+    openModal(`<div class="modal-person">
+      ${photo(t.anh, "Ảnh chân dung", "👤")}
+      <div>
+        <div class="person-role">${esc(t.mon)} · ${esc(t.to)}</div>
+        <h2>${esc(t.ten)}${mau(t)}</h2>
+        ${t.danhHieu ? `<span class="badge">${esc(t.danhHieu)}</span>` : ""}
+        <p class="muted">Công tác tại trường: ${term(t)} · Giai đoạn: ${esc(t.thoiKy)}</p>
+        <p>${esc(t.ghiChu)}</p>
+      </div></div>`);
+  }
+  function pageTeachers() {
+    const periods = [...new Set(D.thayCo.map((t) => t.thoiKy))];
+    const groups = ["Tất cả", ...new Set(D.thayCo.map((t) => t.to))];
+    let to = "Tất cả";
+    app.innerHTML = `
+      <div class="page-head wrap"><div class="eyebrow">Những người lái đò</div><h1>Thầy cô giáo qua các thời kỳ</h1>
+        <p>Các thế hệ thầy cô đã gắn bó với mái trường, xếp theo từng giai đoạn. Chọn tổ bộ môn để lọc, bấm vào ảnh để xem thông tin.</p></div>
+      <div class="wrap">
+        <div class="filters" id="toF">${groups.map((g) => `<button class="chip ${g === to ? "on" : ""}" data-g="${esc(g)}">${g === "Tất cả" ? "Tất cả tổ" : esc(g)}</button>`).join("")}</div>
+        <div id="teach"></div>
+      </div>`;
+    function render() {
+      $("#teach").innerHTML = periods.map((p) => {
+        const list = D.thayCo.filter((t) => t.thoiKy === p && (to === "Tất cả" || t.to === to));
+        if (!list.length) return "";
+        return `<section class="era"><div class="era-head"><h2>${esc(p)}</h2><span class="muted">${list.length} thầy cô</span></div>
+          <div class="people">${list.map((t) => `
+            <div class="person" data-t="${D.thayCo.indexOf(t)}">${photo(t.anh, "Ảnh chân dung", "👤")}
+              <div class="person-body"><div class="person-role">${esc(t.mon)}</div><h3>${esc(t.ten)}</h3>
+              <div class="person-term">${term(t)}${mau(t)}</div>${t.danhHieu ? `<div style="margin-top:6px"><span class="badge">${esc(t.danhHieu)}</span></div>` : ""}</div></div>`).join("")}</div></section>`;
+      }).join("") || `<div class="empty">Chưa có thầy cô nào trong tổ này.</div>`;
+      $$("[data-t]").forEach((el) => (el.onclick = () => showTeacher(D.thayCo[+el.dataset.t])));
+    }
+    $$("#toF .chip").forEach((b) => (b.onclick = () => { to = b.dataset.g; $$("#toF .chip").forEach((x) => x.classList.toggle("on", x === b)); render(); }));
+    render();
+  }
+
   /* ================= CÁC THẾ HỆ ================= */
   function pageGenerations() {
     let cur = 0;
@@ -322,6 +363,7 @@
     const idx = [
       ...D.chang.map((c, i) => ({ kind: "Lịch sử", title: c.ten, sub: `Chặng ${i + 1} · ${c.nam} · ${c.tomTat}`, go: () => showStop(i) })),
       ...D.lanhDao.map((p) => ({ kind: "Lãnh đạo", title: p.ten, sub: `${p.chucVu} · ${term(p)}`, go: () => showPerson(p) })),
+      ...D.thayCo.map((t) => ({ kind: "Thầy cô", title: t.ten, sub: `${t.mon} · ${t.to} · ${term(t)}${t.danhHieu ? " · " + t.danhHieu : ""}`, go: () => showTeacher(t) })),
       ...D.theHe.flatMap((g) => g.tieuBieu.map((s) => ({ kind: "Học sinh", title: s.ten, sub: `${g.khoa} (${g.nienKhoa}) · ${s.lop}`, go: () => (location.hash = "#/the-he") }))),
       ...D.giaiThuong.map((a) => ({ kind: "Giải thưởng", title: a.ten, sub: `Giải ${a.giai} ${a.cap} · ${a.mon} · ${a.nam}`, go: () => showAward(a) })),
       ...D.duAn.map((p) => ({ kind: "Dự án", title: p.ten, sub: `${p.giai} · ${p.nhom} · ${p.nam}`, go: () => (location.hash = "#/thanh-tich") })),
@@ -353,7 +395,7 @@
   }
 
   /* ================= ĐIỀU HƯỚNG ================= */
-  const routes = { "": pageHome, "hoang-van-thu": pageHVT, "lanh-dao": pageLeaders, "the-he": pageGenerations, "thanh-tich": pageAchievements, "tra-cuu": pageSearch };
+  const routes = { "": pageHome, "hoang-van-thu": pageHVT, "lanh-dao": pageLeaders, "thay-co": pageTeachers, "the-he": pageGenerations, "thanh-tich": pageAchievements, "tra-cuu": pageSearch };
   function route() {
     const h = location.hash;
     if (h && !h.startsWith("#/")) return; // neo trong trang

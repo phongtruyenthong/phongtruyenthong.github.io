@@ -36,7 +36,7 @@ window.PTT = {
         "Ghi lại hoàn cảnh ra đời, quyết định thành lập, địa điểm đầu tiên, số lớp, số giáo viên " +
         "và những con người đặt nền móng. (Nội dung mẫu – nhà trường bổ sung.)",
       anh: "",
-      lienKet: ["lanh-dao"],
+      lienKet: ["lanh-dao", "thay-co"],
       mau: true
     },
     {
@@ -130,6 +130,23 @@ window.PTT = {
     { ten: "Bùi Thị K", chucVu: "Phó Hiệu trưởng", tu: 2012, den: null, anh: "", tieuSu: "Tiểu sử mẫu.", mau: true },
     { ten: "Ngô Văn L", chucVu: "Bí thư Chi bộ", tu: 1990, den: 2010, anh: "", tieuSu: "Tiểu sử mẫu.", mau: true },
     { ten: "Đinh Thị M", chucVu: "Bí thư Chi bộ", tu: 2010, den: null, anh: "", tieuSu: "Tiểu sử mẫu.", mau: true }
+  ],
+
+  /* ---------------- THẦY CÔ GIÁO QUA CÁC THỜI KỲ ----------------
+     thoiKy: tên giai đoạn (trang sẽ nhóm theo trường này, theo thứ tự xuất hiện).
+     to: tổ bộ môn. danhHieu: ví dụ "Nhà giáo Ưu tú" (để trống nếu không có). */
+  thayCo: [
+    { ten: "Thầy Nguyễn Văn T1", mon: "Toán", to: "Tổ Toán – Tin", thoiKy: "Những ngày đầu", tu: 1970, den: 1990, anh: "", danhHieu: "", ghiChu: "Một trong những thầy giáo đầu tiên của trường. (Mẫu)", mau: true },
+    { ten: "Cô Trần Thị T2", mon: "Ngữ văn", to: "Tổ Ngữ văn", thoiKy: "Những ngày đầu", tu: 1972, den: 1995, anh: "", danhHieu: "", ghiChu: "(Mẫu)", mau: true },
+    { ten: "Thầy Lê Văn T3", mon: "Vật lý", to: "Tổ Vật lý – Công nghệ", thoiKy: "Những ngày đầu", tu: 1975, den: 1998, anh: "", danhHieu: "", ghiChu: "(Mẫu)", mau: true },
+    { ten: "Cô Phạm Thị T4", mon: "Hóa học", to: "Tổ Hóa – Sinh", thoiKy: "Thời kỳ đổi mới", tu: 1988, den: 2015, anh: "", danhHieu: "Nhà giáo Ưu tú", ghiChu: "Danh hiệu ghi mẫu, cần xác minh. (Mẫu)", mau: true },
+    { ten: "Thầy Hoàng Văn T5", mon: "Lịch sử", to: "Tổ Sử – Địa – GDCD", thoiKy: "Thời kỳ đổi mới", tu: 1990, den: 2020, anh: "", danhHieu: "", ghiChu: "(Mẫu)", mau: true },
+    { ten: "Cô Vũ Thị T6", mon: "Tiếng Anh", to: "Tổ Ngoại ngữ", thoiKy: "Thời kỳ đổi mới", tu: 1993, den: null, anh: "", danhHieu: "", ghiChu: "(Mẫu)", mau: true },
+    { ten: "Thầy Đỗ Văn T7", mon: "Tin học", to: "Tổ Toán – Tin", thoiKy: "Trường chuyên", tu: 2002, den: null, anh: "", danhHieu: "", ghiChu: "Phụ trách đội tuyển HSG Tin học. (Mẫu)", mau: true },
+    { ten: "Cô Bùi Thị T8", mon: "Sinh học", to: "Tổ Hóa – Sinh", thoiKy: "Trường chuyên", tu: 2005, den: null, anh: "", danhHieu: "", ghiChu: "(Mẫu)", mau: true },
+    { ten: "Thầy Ngô Văn T9", mon: "Toán", to: "Tổ Toán – Tin", thoiKy: "Trường chuyên", tu: 2008, den: null, anh: "", danhHieu: "", ghiChu: "(Mẫu)", mau: true },
+    { ten: "Cô Đinh Thị T10", mon: "Ngữ văn", to: "Tổ Ngữ văn", thoiKy: "Hội nhập", tu: 2015, den: null, anh: "", danhHieu: "", ghiChu: "(Mẫu)", mau: true },
+    { ten: "Thầy Lý Văn T11", mon: "Vật lý", to: "Tổ Vật lý – Công nghệ", thoiKy: "Hội nhập", tu: 2018, den: null, anh: "", danhHieu: "", ghiChu: "Hướng dẫn dự án KHKT. (Mẫu)", mau: true }
   ],
 
   /* ---------------- CÁC THẾ HỆ HỌC SINH ----------------

@@ -133,7 +133,7 @@ main { min-height: 70vh; }
 .flag { font-size: 40px; }
 
 /* ---------- Ô chuyên mục ---------- */
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
 .tile {
   background: var(--card); border-radius: 16px; padding: 24px; text-decoration: none; color: var(--ink);
   border: 1px solid var(--line); box-shadow: var(--shadow); transition: transform .2s;
@@ -207,6 +207,10 @@ select.chip { padding-right: 10px; }
 .person-body h3 { font-size: 17px; margin: 0 0 2px; }
 .person-role { color: var(--red); font-weight: 600; font-size: 14px; }
 .person-term { color: var(--muted); font-size: 13px; }
+
+.era { margin-bottom: 40px; }
+.era-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 2px solid var(--gold-soft); margin-bottom: 18px; padding-bottom: 6px; }
+.era-head h2 { margin: 0; color: var(--red-dark); font-size: 24px; }
 
 /* ---------- Thế hệ ---------- */
 .gen-nav { display: flex; gap: 0; overflow-x: auto; margin-bottom: 32px; border-bottom: 2px solid var(--line); }
