@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phòng truyền thống – Trường THPT chuyên Hoàng Văn Thụ</title>
+  <meta name="description" content="Phòng truyền thống trực tuyến Trường THPT chuyên Hoàng Văn Thụ: con đường lịch sử, anh hùng Hoàng Văn Thụ, lãnh đạo, các thế hệ học sinh và thành tích.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="demo-bar">Bản demo – các mục gắn nhãn <span class="tag-mau">Dữ liệu mẫu</span> cần nhà trường thay bằng thông tin thật.</div>
+
+  <header class="topnav" id="topnav">
+    <a class="brand" href="#/">
+      <span class="brand-mark">HVT</span>
+      <span class="brand-text"><small>Phòng truyền thống</small>THPT chuyên Hoàng Văn Thụ</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button>
+    <nav id="nav">
+      <a href="#/" data-r="">Con đường</a>
+      <a href="#/hoang-van-thu" data-r="hoang-van-thu">Anh hùng Hoàng Văn Thụ</a>
+      <a href="#/lanh-dao" data-r="lanh-dao">Lãnh đạo</a>
+      <a href="#/the-he" data-r="the-he">Các thế hệ</a>
+      <a href="#/thanh-tich" data-r="thanh-tich">Thành tích</a>
+      <a href="#/tra-cuu" data-r="tra-cuu" class="nav-search">🔍 Tra cứu</a>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Đóng">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p><strong>Trường THPT chuyên Hoàng Văn Thụ</strong> · Phòng truyền thống trực tuyến</p>
+    <p class="muted">Nội dung, hình ảnh thuộc nhà trường. Bản demo: dữ liệu được sửa trong file <code>js/data.js</code>.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
