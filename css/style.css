@@ -456,3 +456,7 @@ mark { background: #ffe38a; padding: 0 2px; }
 .split .ph.has-img img { max-height: 460px; object-fit: contain; }
 .split .ph.has-img { background: transparent; box-shadow: none; }
 .split .ph.has-img img { border-radius: 12px; box-shadow: var(--shadow); width: auto; margin: 0 auto; }
+.ls-card h4 { margin: 4px 0; color: #f1d78f; font-family: var(--serif); }
+.ls-card small { color: #b8ab98; }
+.ls-num { font-size: 12px; color: #8d806c; }
+.tri-an .search-box input { background: #26201c; color: #eee; border-color: #4a3f36; }

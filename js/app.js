@@ -304,7 +304,8 @@
         <div class="memorial-wall" data-zoom="anh/tu-lieu/tuong-niem.jpg" data-cap="Bức tường chân dung liệt sĩ là cựu học sinh của trường"><img src="anh/tu-lieu/tuong-niem.jpg" alt="Chân dung các liệt sĩ là cựu học sinh"></div>
         <p class="muted-light center small">${esc(D.lietSiGhiChu)} Bấm vào ảnh để xem lớn.</p>
         <h2 class="center" style="margin-top:40px">Danh sách liệt sĩ</h2>
-        ${ls.length ? `<div class="search-box"><input id="qls" type="search" placeholder="Tìm theo tên, quê quán, năm…"></div><div id="lsList" class="ls-list"></div>`
+        ${ls.length ? `<p class="center muted-light">${ls.length} liệt sĩ · bấm vào tên để xem thông tin</p><div class="search-box"><input id="qls" type="search" placeholder="Tìm theo tên, quê quán, năm…"></div><div id="lsList" class="ls-list"></div>
+          ${upd("việc đối chiếu danh sách với bảng gốc (tên được đọc từ ảnh chụp nên có thể còn sai chính tả), năm sinh, quê quán, năm nhập ngũ, năm hy sinh còn trống và ảnh chân dung của từng liệt sĩ")}`
           : upd("họ tên, năm sinh, quê quán, năm nhập ngũ và năm hy sinh của từng liệt sĩ (ảnh chụp pano hiện chưa đủ nét để đọc chính xác)")}
         <div class="ls-board" data-zoom="anh/tu-lieu/ds-liet-si.jpg" data-cap="Bảng danh sách những liệt sĩ là học sinh của trường (ảnh chụp pano)"><img src="anh/tu-lieu/ds-liet-si.jpg" alt="Bảng danh sách liệt sĩ"></div>
         <div class="center">${panoLink(3)}</div>
@@ -315,11 +316,11 @@
       const render = () => {
         const q = norm2($("#qls").value.trim());
         const list = ls.filter((p) => !q || norm2(Object.values(p).join(" ")).includes(q));
-        $("#lsList").innerHTML = list.map((p) => `<div class="ls-card" data-ls="${ls.indexOf(p)}">${photo(p.anh, p.ten, "🕯️", false)}<h4>${esc(p.ten)}</h4><small>${esc(p.queQuan || "")}<br>Hy sinh ${esc(p.hySinh || "?")}</small></div>`).join("") || `<div class="empty">Không tìm thấy.</div>`;
+        $("#lsList").innerHTML = list.map((p) => `<div class="ls-card" data-ls="${ls.indexOf(p)}"><div class="ls-num">${ls.indexOf(p) + 1}</div><h4>${esc(p.ten)}</h4><small>${esc(p.queQuan)}${p.queQuan && p.hySinh ? "<br>" : ""}${p.hySinh ? "Hy sinh năm " + esc(p.hySinh) : ""}</small></div>`).join("") || `<div class="empty">Không tìm thấy.</div>`;
         $$("[data-ls]").forEach((el) => (el.onclick = () => {
           const p = ls[+el.dataset.ls];
-          openModal(`<div class="modal-person">${photo(p.anh, p.ten, "🕯️")}<div><div class="person-role">Liệt sĩ</div><h2>${esc(p.ten)}</h2>
-            <p>Năm sinh: ${esc(p.namSinh || "đang cập nhật")}<br>Quê quán: ${esc(p.queQuan || "đang cập nhật")}<br>Nhập ngũ: ${esc(p.nhapNgu || "đang cập nhật")}<br>Hy sinh: ${esc(p.hySinh || "đang cập nhật")}</p></div></div>`);
+          openModal(`<div class="modal-person">${photo(p.anh, p.ten, "🕯️")}<div><div class="person-role">Liệt sĩ · số ${ls.indexOf(p) + 1} trên bảng danh sách</div><h2>${esc(p.ten)}</h2>
+            <p>Năm sinh: ${esc(p.namSinh || "đang cập nhật")}<br>Quê quán: ${esc(p.queQuan || "đang cập nhật")}<br>Nhập ngũ: ${esc(p.nhapNgu || "đang cập nhật")}<br>Hy sinh: ${esc(p.hySinh || "đang cập nhật")}</p><p class="muted small">Thông tin đọc từ ảnh chụp bảng danh sách trong phòng truyền thống, đang đối chiếu lại với bảng gốc.</p></div></div>`);
         }));
       };
       $("#qls").addEventListener("input", render);
