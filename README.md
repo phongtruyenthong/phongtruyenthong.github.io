@@ -7,8 +7,8 @@ Web tĩnh (HTML/CSS/JS thuần, không cần cài đặt), chạy trên GitHub P
 - **Gian 1 – Nguồn cội**: đồng chí Hoàng Văn Thụ (trang riêng `#/hoang-van-thu`), tóm tắt lịch sử, ảnh xưa – nay, sơ đồ tổ chức, cơ sở vật chất và đội ngũ, sứ mạng, tầm nhìn.
 - **Gian 3 – Tri ân**: tường chân dung và danh sách liệt sĩ là cựu học sinh.
 - **Gian 4 – Vinh quang**: phần thưởng cao quý, cờ thi đua, danh hiệu cấp Bộ/tỉnh/cá nhân, học sinh giỏi (trang chi tiết `#/thanh-tich`).
-- **Gian 5 – Con người**: lãnh đạo (`#/lanh-dao`), thầy cô và tổ chuyên môn (`#/thay-co`), các thế hệ (`#/the-he`), gương mặt xuất sắc, cựu học sinh tiêu biểu.
-- **Gian 6 – Đời sống**: album đoàn thể, ngoại khóa, trải nghiệm, Hội Cha mẹ học sinh (kèm danh sách Trưởng ban), đối ngoại, lãnh đạo thăm trường.
+- **Gian 5 – Thầy và trò**: lãnh đạo (`#/lanh-dao`), thầy cô và tổ chuyên môn (`#/thay-co`), các thế hệ (`#/the-he`), gương mặt xuất sắc, cựu học sinh tiêu biểu.
+- **Gian 6 – Hoạt động**: album đoàn thể, ngoại khóa, trải nghiệm, Hội Cha mẹ học sinh (kèm danh sách Trưởng ban), đối ngoại, lãnh đạo thăm trường.
 - **Gian 7 – Ký ức thầy trò**: album ảnh thầy và trò, hiện vật, sổ lưu bút.
 - **Tra cứu**: tìm nhanh mọi thứ, gõ không dấu cũng được.
 

@@ -38,8 +38,8 @@ window.PTT = {
     { id: "hanh-trinh", so: 2, ten: "Hành trình", ico: "🛤️", moTa: "Con đường từ Mường Vang năm 1947 đến ngôi trường chuyên hôm nay." },
     { id: "tri-an", so: 3, ten: "Tri ân", ico: "🕯️", moTa: "Tưởng niệm các liệt sĩ là cựu học sinh của trường." },
     { id: "vinh-quang", so: 4, ten: "Vinh quang", ico: "🏅", moTa: "Huân chương, cờ thi đua, danh hiệu và thành tích học sinh giỏi." },
-    { id: "con-nguoi", so: 5, ten: "Con người", ico: "👥", moTa: "Lãnh đạo, thầy cô, gương mặt xuất sắc và cựu học sinh tiêu biểu." },
-    { id: "doi-song", so: 6, ten: "Đời sống", ico: "🎉", moTa: "Đoàn thể, ngoại khóa, trải nghiệm, phụ huynh, đối ngoại." },
+    { id: "con-nguoi", so: 5, ten: "Thầy và trò", ico: "👥", moTa: "Lãnh đạo, thầy cô, gương mặt xuất sắc và cựu học sinh tiêu biểu." },
+    { id: "doi-song", so: 6, ten: "Hoạt động", ico: "🎉", moTa: "Đoàn thể, ngoại khóa, trải nghiệm, phụ huynh, đối ngoại." },
     { id: "ky-uc", so: 7, ten: "Ký ức thầy trò", ico: "📷", moTa: "Album ảnh thầy và trò qua các năm, hiện vật lưu niệm." }
   ],
 

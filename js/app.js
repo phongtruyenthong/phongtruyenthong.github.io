@@ -426,14 +426,14 @@
     const minY = dated.length ? Math.min(...dated.map((p) => p.tu)) : nowY;
     const span = Math.max(1, nowY - minY);
     app.innerHTML = `
-      <div class="page-head wrap"><div class="eyebrow">Gian 5 · Con người</div><h1>Lãnh đạo nhà trường qua các thời kỳ</h1>
+      <div class="page-head wrap"><div class="eyebrow">Gian 5 · Thầy và trò</div><h1>Lãnh đạo nhà trường qua các thời kỳ</h1>
         <p>Bấm vào ảnh để xem thông tin. Khi có nhiệm kỳ, trang sẽ hiện biểu đồ ai giữ chức vụ nào trong từng giai đoạn.</p></div>
       <div class="wrap">
         <div class="filters" id="roleF">${["Tất cả", ...roles].map((r) => `<button class="chip ${r === role ? "on" : ""}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>
         <div class="gantt" id="gantt"></div>
         <div class="people" id="people"></div>
         ${upd(D.lanhDaoGhiChu.replace(/^.*Đang cập nhật thông tin về /, "").replace(/\.$/, ""))}
-        <div class="center"><a class="btn btn-ghost-dark" href="#/con-nguoi">← Về Gian 5: Con người</a></div>
+        <div class="center"><a class="btn btn-ghost-dark" href="#/con-nguoi">← Về Gian 5: Thầy và trò</a></div>
       </div>`;
     function render() {
       const list = D.lanhDao.filter((p) => role === "Tất cả" || p.chucVu === role);
@@ -487,7 +487,7 @@
                 <div class="person-body"><div class="person-role">${esc(t.mon)}</div><h3>${esc(t.ten)}</h3>
                 <div class="person-term">${term(t)}</div>${t.danhHieu ? `<div style="margin-top:6px"><span class="badge">${esc(t.danhHieu)}</span></div>` : ""}</div></div>`).join("")}</div></section>`;
         }).join("") : upd("danh sách thầy cô đã và đang công tác tại trường qua các thời kỳ (họ tên, môn, năm công tác, danh hiệu)")}
-        <div class="center"><a class="btn btn-ghost-dark" href="#/con-nguoi">← Về Gian 5: Con người</a></div>
+        <div class="center"><a class="btn btn-ghost-dark" href="#/con-nguoi">← Về Gian 5: Thầy và trò</a></div>
       </div>`;
     $$("[data-t]").forEach((el) => (el.onclick = () => showTeacher(D.thayCo[+el.dataset.t])));
   }
@@ -500,7 +500,7 @@
       <div class="wrap">
         <div class="gen-nav" id="genNav"></div>
         <div id="gen"></div>
-        <div class="center"><a class="btn btn-ghost-dark" href="#/con-nguoi">← Về Gian 5: Con người</a></div>
+        <div class="center"><a class="btn btn-ghost-dark" href="#/con-nguoi">← Về Gian 5: Thầy và trò</a></div>
       </div>`;
     if (!D.theHe.length) {
       $("#gen").innerHTML = upd("danh sách các khóa học sinh, niên khóa, ảnh tập thể và gương mặt tiêu biểu từng khóa") +
